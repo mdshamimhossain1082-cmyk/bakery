@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mayer Doa Bakery - মায়ের দোয়া বেকারি</title>
+  <style>
+    :root {
+      --primary: #0F7A4A;
+      --primary-dark: #0A5C37;
+      --primary-soft: #E8F5EE;
+      --accent: #FF8A00;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --bg: #F4F8F5;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #DCE5DF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 36px;
+    }
+
+    /* ===== GREEN HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #0F7A4A 0%, #14965B 100%);
+      color: #FFFFFF;
+      padding: 16px 16px 18px;
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 6px 20px rgba(15, 122, 74, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .date-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .date-nav-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .date-nav-btn:active { transform: scale(0.95); }
+
+    .date-text-wrap {
+      display: flex;
+      flex-direction: column;
+      padding: 0 4px;
+    }
+
+    .date-bn-label {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .date-picker-native {
+      background: transparent;
+      border: none;
+      color: #E2FCEB;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1180px;
+      margin: 16px auto 0;
+      padding: 0 14px;
+    }
+
+    /* ===== 4 KPI CARDS ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .kpi-card.card-joma::before { background: #0284C7; }
+    .kpi-card.card-baki::before { background: var(--danger); }
+    .kpi-card.card-paona::before { background: var(--accent); }
+
+    .kpi-card.card-baki {
+      background: var(--danger-soft);
+      border-color: #FECACA;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .kpi-card.card-joma .kpi-value { color: #0284C7; }
+    .kpi-card.card-baki .kpi-value { color: var(--danger); }
+    .kpi-card.card-paona .kpi-value { color: #C25E00; }
+
+    /* ===== 3 BIG ACTION BUTTONS & SEARCH ===== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: var(--primary); color: #fff; }
+    .btn-orange { background: var(--accent); color: #fff; }
+    .btn-white { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-red { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+
+    .search-box {
+      min-width: 220px;
+      flex: 0 1 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 122, 74, 0.12);
+    }
+
+    /* ===== KHATA SPREADSHEET TABLE ===== */
+    .table-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 62vh;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.khata {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+
+    .khata th,
+    .khata td {
+      border-right: 1px solid #E5ECE8;
+      border-bottom: 1px solid #E5ECE8;
+      padding: 9px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .khata thead th {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: #E8F5EE;
+      color: #084C2E;
+      font-weight: 800;
+      min-width: 82px;
+      border-bottom: 2px solid #9BD4B5;
+      line-height: 1.3;
+    }
+
+    .price-pill {
+      display: inline-block;
+      margin-top: 3px;
+      background: #fff;
+      color: #0F7A4A;
+      border: 1px solid #B7E4CA;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Sticky Customer Column */
+    .khata th.col-name,
+    .khata td.col-name {
+      position: sticky;
+      left: 0;
+      z-index: 12;
+      min-width: 145px;
+      max-width: 165px;
+      text-align: left;
+      padding: 9px 12px;
+      background: #FFFFFF;
+      border-right: 2px solid #B9D4C5;
+    }
+
+    .khata thead th.col-name {
+      z-index: 25;
+      background: #D6EFE1;
+    }
+
+    .cust-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .cust-btn .cname {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .cust-btn .cdue {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 8px;
+    }
+
+    .cdue.due { background: #FEE2E2; color: var(--danger); }
+    .cdue.clear { background: #DCFCE7; color: var(--primary); }
+
+    /* Input Boxes inside Table */
+    .cell-input {
+      width: 66px;
+      padding: 8px 4px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1.5px solid #D5E0D9;
+      background: #F8FBF9;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F172A;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .cell-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(15, 122, 74, 0.16);
+    }
+
+    .cell-input.filled {
+      background: #ECFDF3;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .cell-joma {
+      width: 78px;
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E40AF;
+    }
+
+    .cell-joma:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .col-total {
+      min-width: 84px;
+      font-weight: 900;
+      font-size: 15px;
+      background: #FAFDFB;
+    }
+
+    .col-baki {
+      min-width: 86px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .baki-red { color: var(--danger); background: #FEF2F2; }
+    .baki-green { color: var(--primary); background: #F0FDF4; }
+
+    /* Sticky Footer Total Row */
+    .khata tfoot td {
+      position: sticky;
+      bottom: 0;
+      z-index: 14;
+      background: #0F7A4A;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 11px 7px;
+      border-top: 2px solid #095231;
+    }
+
+    .khata tfoot td.col-name {
+      z-index: 24;
+      background: #0A5C37;
+    }
+
+    /* ===== MODALS ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      background: #F1F5F9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--primary); }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #EEF2EF;
+    }
+
+    .price-row input {
+      width: 90px;
+      padding: 8px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1.5px solid #9BD4B5;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .ledger-row {
+      background: #F8FAF9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 200;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    /* ===== PRINT / PDF LAYOUT ===== */
+    #print-area { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .header, .container, .modal-backdrop, .toast { display: none !important; }
+      #print-area {
+        display: block !important;
+        padding: 16px;
+        color: #000;
+      }
+      #print-area table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+      #print-area th, #print-area td {
+        border: 1px solid #333;
+        padding: 6px;
+        text-align: center;
+      }
+      #print-area th { background: #E8F5EE; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- সবুজ হেডার -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box">🍞</div>
+        <div>
+          <h1>Mayer Doa Bakery - মায়ের দোয়া বেকারি</h1>
+          <p>ডিজিটাল বেকারি খাতা • অটো হিসাব ও বাকি লেজার</p>
+        </div>
+      </div>
+
+      <div class="date-box">
+        <button class="date-nav-btn" onclick="changeDate(-1)" title="আগের দিন">◀</button>
+        <div class="date-text-wrap">
+          <span class="date-bn-label" id="header-bn-date">বৃহস্পতিবার, ১০/১২/২৬</span>
+          <input type="date" id="date-picker" class="date-picker-native" onchange="setDate(this.value)" />
+        </div>
+        <button class="date-nav-btn" onclick="changeDate(1)" title="পরের দিন">▶</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ৪টা প্রিমিয়াম কার্ড -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">আজকের বিক্রি</div>
+        <div class="kpi-value" id="kpi-bill">৳ ৬৫০</div>
+      </div>
+      <div class="kpi-card card-joma">
+        <div class="kpi-label">আজকের জমা</div>
+        <div class="kpi-value" id="kpi-joma">৳ ০</div>
+      </div>
+      <div class="kpi-card card-baki">
+        <div class="kpi-label">আজকের বাকি</div>
+        <div class="kpi-value" id="kpi-baki">৳ ৬৫০</div>
+      </div>
+      <div class="kpi-card card-paona">
+        <div class="kpi-label">মোট পাওনা (সব কাস্টমার)</div>
+        <div class="kpi-value" id="kpi-paona">৳ ৬৫০</div>
+      </div>
+    </section>
+
+    <!-- ৩টা বড় বাটন + সার্চ -->
+    <section class="toolbar">
+      <div class="action-buttons">
+        <button class="btn btn-green" onclick="openAddCustomerModal()">+ নতুন কাস্টমার</button>
+        <button class="btn btn-orange" onclick="openPriceModal()">💰 দাম চেঞ্জ</button>
+        <button class="btn btn-white" onclick="openPdfModal()">📄 PDF ডাউনলোড</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="🔍 কাস্টমারের নাম খুঁজুন..." oninput="renderTable()" />
+      </div>
+    </section>
+
+    <!-- খাতার মতো টেবিল -->
+    <section class="table-card">
+      <div class="table-scroll">
+        <table class="khata" id="khata-table"></table>
+      </div>
+    </section>
+  </main>
+
+  <!-- নতুন কাস্টমার মডাল -->
+  <div id="modal-customer" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-customer')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>+ নতুন কাস্টমার যোগ করুন</h3>
+        <button class="close-btn" onclick="closeModal('modal-customer')">✕</button>
+      </div>
+      <form onsubmit="saveNewCustomer(event)">
+        <div class="form-group">
+          <label>কাস্টমারের নাম *</label>
+          <input type="text" id="new-cust-name" class="form-input" placeholder="যেমন: মো: করিম" required />
+        </div>
+        <div class="form-group">
+          <label>ফোন নাম্বার</label>
+          <input type="tel" id="new-cust-phone" class="form-input" placeholder="017xxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label>দোকানের ঠিকানা</label>
+          <input type="text" id="new-cust-addr" class="form-input" placeholder="যেমন: বটতলা বাজার" />
+        </div>
+        <div class="form-group">
+          <label>আগের বাকি (যদি থাকে)</label>
+          <input type="text" inputmode="numeric" id="new-cust-open" class="form-input" placeholder="০" />
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;">সেভ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- দাম চেঞ্জ মডাল -->
+  <div id="modal-price" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-price')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>💰 মালের দাম পরিবর্তন</h3>
+        <button class="close-btn" onclick="closeModal('modal-price')">✕</button>
+      </div>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">
+        দাম পরিবর্তন করলে আজকের ও নতুন দিনের হিসাবে নতুন দামে হিসাব হবে (পুরনো দিনের হিসাব ঠিক থাকবে)।
+      </p>
+      <div id="price-list-body"></div>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        <strong style="font-size:14px;">+ নতুন মাল যোগ করুন</strong>
+        <form onsubmit="addNewProduct(event)" style="display:flex; gap:8px; margin-top:8px;">
+          <input type="text" id="new-prod-name" class="form-input" placeholder="মালের নাম" style="flex:2;" required />
+          <input type="text" inputmode="numeric" id="new-prod-price" class="form-input" placeholder="দাম" style="flex:1;" required />
+          <button type="submit" class="btn btn-green btn-sm">যোগ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- কাস্টমার লেজার ও টাকা জমা মডাল -->
+  <div id="modal-ledger" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-ledger')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="ledger-name">কাস্টমারের নাম</h3>
+          <small id="ledger-meta" style="color:var(--muted); font-weight:600;"></small>
+        </div>
+        <button class="close-btn" onclick="closeModal('modal-ledger')">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; text-align:center;">
+        <div class="ledger-row" style="margin:0;">
+          <small style="color:var(--muted);">মোট বিল</small>
+          <div id="ledger-bill" style="font-weight:900; color:var(--primary);">৳ ০</div>
+        </div>
+        <div class="ledger-row" style="margin:0;">
+          <small style="color:var(--muted);">মোট জমা</small>
+          <div id="ledger-joma" style="font-weight:900; color:#0284C7;">৳ ০</div>
+        </div>
+        <div class="ledger-row" style="margin:0; background:#FEF2F2;">
+          <small style="color:var(--muted);">মোট বাকি</small>
+          <div id="ledger-baki" style="font-weight:900; color:var(--danger);">৳ ০</div>
+        </div>
+      </div>
+
+      <form onsubmit="collectLedgerPayment(event)" style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" inputmode="numeric" id="ledger-pay-amt" class="form-input" placeholder="বাকি টাকা জমা (৳)" required />
+        <button type="submit" class="btn btn-green btn-sm" style="white-space:nowrap;">💵 টাকা জমা</button>
+      </form>
+
+      <div style="font-size:13px; font-weight:800; margin-bottom:8px;">পুরনো হিসাবের তালিকা</div>
+      <div id="ledger-history"></div>
+
+      <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
+        <button class="btn btn-red btn-sm" onclick="deleteLedgerCustomer()">🗑 কাস্টমার ডিলিট</button>
+        <button class="btn btn-white btn-sm" onclick="closeModal('modal-ledger')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF ডাউনলোড / প্রিন্ট প্রিভিউ মডাল -->
+  <div id="modal-pdf" class="modal-backdrop" onclick="closeOnBackdrop(event, 'modal-pdf')">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-head">
+        <h3>📄 প্রতিদিনের হিসাব (PDF / প্রিন্ট)</h3>
+        <button class="close-btn" onclick="closeModal('modal-pdf')">✕</button>
+      </div>
+      <div id="pdf-preview-content" style="font-size:13px; overflow-x:auto;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <button class="btn btn-green" onclick="triggerPrintPdf()">🖨️ PDF সেভ / প্রিন্ট করুন</button>
+        <button class="btn btn-orange" onclick="downloadHtmlReceipt()">⬇ অফলাইন রসিদ ডাউনলোড</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-area"></div>
+  <div id="toast" class="toast">সেভ হয়েছে</div>
+
+  <script>
+    const STORAGE_KEY = 'mayer_doa_bakery_web_v1';
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const bnDays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+
+    let memoryFallback = null;
+    let activeLedgerCustId = null;
+
+    function getDefaultDate() {
+      // বর্তমান তারিখ ১০/১২/২৬ (বৃহস্পতিবার) অথবা ডিভাইসের আজকের তারিখ
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    let currentDate = getDefaultDate();
+
+    function createInitialState() {
+      const today = getDefaultDate();
+      return {
+        products: [
+          { id: 'p1', name: 'বিস্কুট', price: 10 },
+          { id: 'p2', name: 'টোস্ট কেক', price: 10 },
+          { id: 'p3', name: 'ড্রাই কেক', price: 15 },
+          { id: 'p4', name: 'বড় ড্রাই কেক', price: 20 },
+          { id: 'p5', name: 'সাদার বিস্কুট', price: 10 },
+          { id: 'p6', name: 'বড় বিস্কুট-১', price: 15 },
+          { id: 'p7', name: 'ক্রীম রোল', price: 10 },
+          { id: 'p8', name: 'ক্রীম', price: 10 }
+        ],
+        customers: [
+          { id: 'c1', name: 'মো: সোহরাব', phone: '01711-000001', address: 'বটতলা বাজার', openingDue: 0 },
+          { id: 'c2', name: 'মো: মজিবর', phone: '01711-000002', address: 'ঢাকা উদ্যান', openingDue: 0 },
+          { id: 'c3', name: 'মো: জমির', phone: '01711-000003', address: 'নবোদয়', openingDue: 0 }
+        ],
+        dailyRecords: {
+          [today]: {
+            prices: { p1: 10, p2: 10, p3: 15, p4: 20, p5: 10, p6: 15, p7: 10, p8: 10 },
+            entries: {
+              c1: { qty: { p1: 65 }, joma: 0 }
+            }
+          }
+        },
+        duePayments: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.customers)) {
+            return parsed;
+          }
+        }
+      } catch (_) {
+        if (memoryFallback) return memoryFallback;
+      }
+      const init = createInitialState();
+      saveState(init);
+      return init;
+    }
+
+    function saveState(obj = state) {
+      memoryFallback = obj;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (_) {}
+    }
+
+    let state = loadState();
+
+    // ===== HELPERS =====
+    function toBn(val) {
+      return String(val ?? 0).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    function formatTaka(num) {
+      const n = Math.round(Number(num) || 0);
+      const formatted = Math.abs(n).toLocaleString('en-IN');
+      return `${n < 0 ? '-' : ''}৳ ${toBn(formatted)}`;
+    }
+
+    function parseNum(val) {
+      if (!val) return 0;
+      const en = String(val)
+        .replace(/[০-৯]/g, d => bnDigits.indexOf(d))
+        .replace(/[^\d.-]/g, '');
+      const n = parseFloat(en);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatDateBn(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayName = bnDays[dt.getDay()] || '';
+      const dd = String(d).padStart(2, '0');
+      const mm = String(m).padStart(2, '0');
+      const yy = String(y).slice(-2);
+      return `${dayName}, ${toBn(dd)}/${toBn(mm)}/${toBn(yy)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 1800);
+    }
+
+    // ===== CALCULATIONS =====
+    function getPriceOnDate(date, prodId) {
+      const rec = state.dailyRecords[date];
+      if (rec && rec.prices && rec.prices[prodId] !== undefined) {
+        return Number(rec.prices[prodId]) || 0;
+      }
+      const p = state.products.find(x => x.id === prodId);
+      return p ? Number(p.price) : 0;
+    }
+
+    function ensureRecord(date) {
+      if (!state.dailyRecords[date]) {
+        state.dailyRecords[date] = { prices: {}, entries: {} };
+      }
+      return state.dailyRecords[date];
+    }
+
+    function getEntry(date, custId) {
+      const rec = state.dailyRecords[date];
+      if (!rec || !rec.entries || !rec.entries[custId]) return { qty: {}, joma: 0 };
+      return rec.entries[custId];
+    }
+
+    function calcRowBill(date, custId) {
+      const entry = getEntry(date, custId);
+      let total = 0;
+      for (const pId in entry.qty) {
+        total += (Number(entry.qty[pId]) || 0) * getPriceOnDate(date, pId);
+      }
+      return total;
+    }
+
+    function getCustomerOverall(custId) {
+      const cust = state.customers.find(c => c.id === custId);
+      if (!cust) return { bill: 0, joma: 0, baki: 0 };
+      let bill = Number(cust.openingDue) || 0;
+      let joma = 0;
+
+      for (const date in state.dailyRecords) {
+        const rec = state.dailyRecords[date];
+        if (rec.entries && rec.entries[custId]) {
+          bill += calcRowBill(date, custId);
+          joma += Number(rec.entries[custId].joma) || 0;
+        }
+      }
+      for (const p of state.duePayments) {
+        if (p.customerId === custId) joma += Number(p.amount) || 0;
+      }
+      return { bill, joma, baki: bill - joma };
+    }
+
+    // ===== DATE CONTROLS =====
+    function setDate(iso) {
+      if (!iso) return;
+      currentDate = iso;
+      renderAll();
+    }
+
+    function changeDate(delta) {
+      const [y, m, d] = currentDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      currentDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      renderAll();
+    }
+
+    // ===== RENDER UI =====
+    function renderAll() {
+      document.getElementById('date-picker').value = currentDate;
+      document.getElementById('header-bn-date').textContent = formatDateBn(currentDate);
+      renderTable();
+      updateKPIs();
+    }
+
+    function renderTable() {
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const filtered = state.customers.filter(c => c.name.toLowerCase().includes(query));
+      const prods = state.products;
+
+      let thead = `<thead><tr><th class="col-name">নাম</th>`;
+      prods.forEach(p => {
+        const price = getPriceOnDate(currentDate, p.id);
+        thead += `<th>${escapeHtml(p.name)}<br><span class="price-pill">${toBn(price)}৳</span></th>`;
+      });
+      thead += `<th>মোট</th><th>জমা</th><th>বাকি</th></tr></thead>`;
+
+      let tbody = `<tbody>`;
+      if (filtered.length === 0) {
+        tbody += `<tr><td colspan="${prods.length + 4}" style="padding:20px; color:#64748B;">কোনো কাস্টমার পাওয়া যায়নি</td></tr>`;
+      } else {
+        filtered.forEach(c => {
+          const entry = getEntry(currentDate, c.id);
+          const overall = getCustomerOverall(c.id);
+          const bill = calcRowBill(currentDate, c.id);
+          const joma = Number(entry.joma) || 0;
+          const baki = bill - joma;
+
+          tbody += `<tr>`;
+          tbody += `<td class="col-name">
+            <button class="cust-btn" onclick="openLedgerModal('${c.id}')">
+              <span class="cname">${escapeHtml(c.name)}</span>
+              <span id="cust-badge-${c.id}" class="cdue ${overall.baki > 0 ? 'due' : 'clear'}">
+                ${overall.baki > 0 ? 'মোট বাকি: ' + formatTaka(overall.baki) : 'ক্লিয়ার'}
+              </span>
+            </button>
+          </td>`;
+
+          prods.forEach(p => {
+            const q = entry.qty[p.id] || '';
+            tbody += `<td>
+              <input type="text" inputmode="numeric"
+                class="cell-input ${q ? 'filled' : ''}"
+                value="${q}"
+                placeholder="০"
+                oninput="onQtyChange('${c.id}', '${p.id}', this)" />
+            </td>`;
+          });
+
+          tbody += `<td class="col-total" id="row-bill-${c.id}">${formatTaka(bill)}</td>`;
+          tbody += `<td>
+            <input type="text" inputmode="numeric"
+              class="cell-input cell-joma"
+              value="${joma > 0 ? joma : ''}"
+              placeholder="০"
+              oninput="onJomaChange('${c.id}', this)" />
+          </td>`;
+          tbody += `<td class="col-baki ${baki > 0 ? 'baki-red' : 'baki-green'}" id="row-baki-${c.id}">${formatTaka(baki)}</td>`;
+          tbody += `</tr>`;
+        });
+      }
+      tbody += `</tbody>`;
+
+      let tfoot = `<tfoot><tr><td class="col-name">সর্বমোট</td>`;
+      prods.forEach(p => {
+        tfoot += `<td id="foot-qty-${p.id}">০</td>`;
+      });
+      tfoot += `<td id="foot-bill">৳ ০</td><td id="foot-joma">৳ ০</td><td id="foot-baki">৳ ০</td></tr></tfoot>`;
+
+      document.getElementById('khata-table').innerHTML = thead + tbody + tfoot;
+      updateKPIs();
+    }
+
+    function onQtyChange(custId, prodId, inputEl) {
+      const qty = Math.max(0, Math.round(parseNum(inputEl.value)));
+      if (qty > 0) inputEl.classList.add('filled');
+      else inputEl.classList.remove('filled');
+
+      const rec = ensureRecord(currentDate);
+      if (rec.prices[prodId] === undefined) {
+        const p = state.products.find(x => x.id === prodId);
+        rec.prices[prodId] = p ? p.price : 0;
+      }
+      if (!rec.entries[custId]) rec.entries[custId] = { qty: {}, joma: 0 };
+
+      if (qty > 0) rec.entries[custId].qty[prodId] = qty;
+      else delete rec.entries[custId].qty[prodId];
+
+      saveState();
+      updateRowOnly(custId);
+      updateKPIs();
+    }
+
+    function onJomaChange(custId, inputEl) {
+      const joma = Math.max(0, parseNum(inputEl.value));
+      const rec = ensureRecord(currentDate);
+      if (!rec.entries[custId]) rec.entries[custId] = { qty: {}, joma: 0 };
+      rec.entries[custId].joma = joma;
+
+      saveState();
+      updateRowOnly(custId);
+      updateKPIs();
+    }
+
+    function updateRowOnly(custId) {
+      const entry = getEntry(currentDate, custId);
+      const bill = calcRowBill(currentDate, custId);
+      const baki = bill - (Number(entry.joma) || 0);
+      const overall = getCustomerOverall(custId);
+
+      const billEl = document.getElementById(`row-bill-${custId}`);
+      const bakiEl = document.getElementById(`row-baki-${custId}`);
+      const badgeEl = document.getElementById(`cust-badge-${custId}`);
+
+      if (billEl) billEl.textContent = formatTaka(bill);
+      if (bakiEl) {
+        bakiEl.textContent = formatTaka(baki);
+        bakiEl.className = `col-baki ${baki > 0 ? 'baki-red' : 'baki-green'}`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = overall.baki > 0 ? 'মোট বাকি: ' + formatTaka(overall.baki) : 'ক্লিয়ার';
+        badgeEl.className = `cdue ${overall.baki > 0 ? 'due' : 'clear'}`;
+      }
+    }
+
+    function updateKPIs() {
+      let todayBill = 0, todayJoma = 0, totalPaona = 0;
+      const qtySums = {};
+      state.products.forEach(p => qtySums[p.id] = 0);
+
+      state.customers.forEach(c => {
+        const entry = getEntry(currentDate, c.id);
+        todayBill += calcRowBill(currentDate, c.id);
+        todayJoma += Number(entry.joma) || 0;
+        totalPaona += getCustomerOverall(c.id).baki;
+
+        state.products.forEach(p => {
+          qtySums[p.id] += Number(entry.qty[p.id]) || 0;
+        });
+      });
+
+      const todayBaki = todayBill - todayJoma;
+
+      document.getElementById('kpi-bill').textContent = formatTaka(todayBill);
+      document.getElementById('kpi-joma').textContent = formatTaka(todayJoma);
+      document.getElementById('kpi-baki').textContent = formatTaka(todayBaki);
+      document.getElementById('kpi-paona').textContent = formatTaka(totalPaona);
+
+      state.products.forEach(p => {
+        const el = document.getElementById(`foot-qty-${p.id}`);
+        if (el) el.textContent = toBn(qtySums[p.id]) + ' পিস';
+      });
+      document.getElementById('foot-bill').textContent = formatTaka(todayBill);
+      document.getElementById('foot-joma').textContent = formatTaka(todayJoma);
+      document.getElementById('foot-baki').textContent = formatTaka(todayBaki);
+    }
+
+    // ===== MODALS =====
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    // 1. Add Customer
+    function openAddCustomerModal() {
+      document.getElementById('new-cust-name').value = '';
+      document.getElementById('new-cust-phone').value = '';
+      document.getElementById('new-cust-addr').value = '';
+      document.getElementById('new-cust-open').value = '';
+      openModal('modal-customer');
+    }
+
+    function saveNewCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-cust-name').value.trim();
+      if (!name) return;
+      state.customers.push({
+        id: 'c_' + Date.now(),
+        name,
+        phone: document.getElementById('new-cust-phone').value.trim(),
+        address: document.getElementById('new-cust-addr').value.trim(),
+        openingDue: parseNum(document.getElementById('new-cust-open').value)
+      });
+      saveState();
+      closeModal('modal-customer');
+      renderAll();
+      showToast('নতুন কাস্টমার যোগ হয়েছে');
+    }
+
+    // 2. Price Modal
+    function openPriceModal() {
+      const body = document.getElementById('price-list-body');
+      body.innerHTML = state.products.map(p => `
+        <div class="price-row">
+          <span style="font-weight:800;">${escapeHtml(p.name)}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-weight:700;">৳</span>
+            <input type="text" inputmode="numeric" value="${p.price}"
+              onchange="updateProductPrice('${p.id}', this.value)" />
+          </div>
+        </div>
+      `).join('');
+      openModal('modal-price');
+    }
+
+    function updateProductPrice(prodId, val) {
+      const price = Math.max(0, parseNum(val));
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      prod.price = price;
+      if (state.dailyRecords[currentDate] && state.dailyRecords[currentDate].prices) {
+        state.dailyRecords[currentDate].prices[prodId] = price;
+      }
+      saveState();
+      renderAll();
+      showToast(`${prod.name}-এর দাম ${formatTaka(price)} সেভ হয়েছে`);
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const price = parseNum(document.getElementById('new-prod-price').value);
+      if (!name) return;
+      state.products.push({ id: 'p_' + Date.now(), name, price });
+      saveState();
+      document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-price').value = '';
+      openPriceModal();
+      renderAll();
+      showToast('নতুন মাল যোগ হয়েছে');
+    }
+
+    // 3. Customer Ledger Modal
+    function openLedgerModal(custId) {
+      activeLedgerCustId = custId;
+      renderLedgerContent();
+      openModal('modal-ledger');
+    }
+
+    function renderLedgerContent() {
+      const c = state.customers.find(x => x.id === activeLedgerCustId);
+      if (!c) return;
+      const sum = getCustomerOverall(c.id);
+
+      document.getElementById('ledger-name').textContent = c.name;
+      document.getElementById('ledger-meta').textContent = `${c.phone || 'ফোন নেই'} ${c.address ? '• ' + c.address : ''}`;
+      document.getElementById('ledger-bill').textContent = formatTaka(sum.bill);
+      document.getElementById('ledger-joma').textContent = formatTaka(sum.joma);
+      document.getElementById('ledger-baki').textContent = formatTaka(sum.baki);
+
+      const rows = [];
+      for (const date in state.dailyRecords) {
+        const entry = state.dailyRecords[date].entries?.[c.id];
+        if (!entry) continue;
+        const bill = calcRowBill(date, c.id);
+        const joma = Number(entry.joma) || 0;
+        if (bill === 0 && joma === 0) continue;
+
+        const items = state.products
+          .filter(p => (entry.qty[p.id] || 0) > 0)
+          .map(p => `${p.name}: ${toBn(entry.qty[p.id])} পিস`)
+          .join(', ');
+        rows.push({ date, text: items || 'নগদ জমা', bill, joma });
+      }
+      state.duePayments
+        .filter(p => p.customerId === c.id)
+        .forEach(p => rows.push({ date: p.date, text: '💵 নগদ বাকি আদায়', bill: 0, joma: p.amount }));
+
+      rows.sort((a, b) => b.date.localeCompare(a.date));
+
+      let html = '';
+      if (c.openingDue > 0) {
+        html += `<div class="ledger-row"><strong>আগের খাতার বাকি:</strong> <span style="color:var(--danger); font-weight:800;">${formatTaka(c.openingDue)}</span></div>`;
+      }
+      if (rows.length === 0) {
+        html += `<div class="ledger-row" style="text-align:center; color:var(--muted);">কোনো লেনদেন পাওয়া যায়নি</div>`;
+      } else {
+        html += rows.map(r => `
+          <div class="ledger-row">
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:13px;">
+              <span>📅 ${formatDateBn(r.date)}</span>
+              <span style="color:var(--primary);">বিল: ${formatTaka(r.bill)} | জমা: ${formatTaka(r.joma)}</span>
+            </div>
+            <div style="font-size:12px; color:#334155; margin-top:4px;">${escapeHtml(r.text)}</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('ledger-history').innerHTML = html;
+    }
+
+    function collectLedgerPayment(e) {
+      e.preventDefault();
+      const amt = parseNum(document.getElementById('ledger-pay-amt').value);
+      if (amt <= 0 || !activeLedgerCustId) return;
+      state.duePayments.push({
+        id: 'pay_' + Date.now(),
+        customerId: activeLedgerCustId,
+        date: currentDate,
+        amount: amt
+      });
+      saveState();
+      document.getElementById('ledger-pay-amt').value = '';
+      renderLedgerContent();
+      renderAll();
+      showToast('টাকা জমা হয়েছে');
+    }
+
+    function deleteLedgerCustomer() {
+      const c = state.customers.find(x => x.id === activeLedgerCustId);
+      if (!c || !confirm(`"${c.name}"-কে তালিকা থেকে মুছে ফেলবেন?`)) return;
+      state.customers = state.customers.filter(x => x.id !== activeLedgerCustId);
+      saveState();
+      closeModal('modal-ledger');
+      renderAll();
+      showToast('কাস্টমার ডিলিট হয়েছে');
+    }
+
+    // 4. PDF / Print Modal
+    function buildReportHtml() {
+      const prods = state.products;
+      let totalB = 0, totalJ = 0;
+      let rowsHtml = '';
+
+      state.customers.forEach(c => {
+        const bill = calcRowBill(currentDate, c.id);
+        const entry = getEntry(currentDate, c.id);
+        const joma = Number(entry.joma) || 0;
+        if (bill === 0 && joma === 0) return;
+        totalB += bill;
+        totalJ += joma;
+
+        rowsHtml += `<tr>
+          <td style="text-align:left; font-weight:bold;">${escapeHtml(c.name)}</td>
+          ${prods.map(p => `<td>${toBn(entry.qty[p.id] || 0)}</td>`).join('')}
+          <td><strong>${formatTaka(bill)}</strong></td>
+          <td>${formatTaka(joma)}</td>
+          <td style="color:#DC2626; font-weight:bold;">${formatTaka(bill - joma)}</td>
+        </tr>`;
+      });
+
+      if (!rowsHtml) {
+        rowsHtml = `<tr><td colspan="${prods.length + 4}" style="padding:14px;">এই তারিখে কোনো বিক্রি নেই</td></tr>`;
+      }
+
+      return `
+        <div style="text-align:center; margin-bottom:10px;">
+          <h2 style="margin:0; color:#0F7A4A;">Mayer Doa Bakery - মায়ের দোয়া বেকারি</h2>
+          <p style="margin:3px 0; font-size:12px;">প্রতিদিনের হিসাব রিপোর্ট • ${formatDateBn(currentDate)}</p>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:12px;" border="1" cellpadding="5">
+          <thead style="background:#E8F5EE;">
+            <tr>
+              <th>কাস্টমার</th>
+              ${prods.map(p => `<th>${escapeHtml(p.name)}<br>(${toBn(p.price)}৳)</th>`).join('')}
+              <th>মোট</th><th>জমা</th><th>বাকি</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; margin-top:16px; font-weight:bold; font-size:13px;">
+          <span>মোট বিক্রি: ${formatTaka(totalB)} | মোট জমা: ${formatTaka(totalJ)} | আজকের বাকি: ${formatTaka(totalB - totalJ)}</span>
+          <span style="border-top:1px solid #333; padding-top:4px; margin-top:18px;">স্বাক্ষর (মালিক)</span>
+        </div>
+      `;
+    }
+
+    function openPdfModal() {
+      const html = buildReportHtml();
+      document.getElementById('pdf-preview-content').innerHTML = html;
+      document.getElementById('print-area').innerHTML = html;
+      openModal('modal-pdf');
+    }
+
+    function triggerPrintPdf() {
+      document.getElementById('print-area').innerHTML = buildReportHtml();
+      window.print();
+    }
+
+    function downloadHtmlReceipt() {
+      const content = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>হিসাব-${currentDate}</title>
+      <style>body{font-family:sans-serif;padding:20px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #333;padding:6px;text-align:center;}</style>
+      </head><body>${buildReportHtml()}</body></html>`;
+      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mayer-doa-hisab-${currentDate}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('রসিদ ডাউনলোড হয়েছে');
+    }
+
+    // প্রথম লোড
+    renderAll();
+  </script>
+</body>
+</html>
